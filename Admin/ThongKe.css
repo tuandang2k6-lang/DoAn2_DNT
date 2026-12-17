@@ -1,0 +1,67 @@
+/* Bộ lọc thời gian */
+#dateForm {
+    margin-bottom: 20px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+#startDate,
+#endDate,
+#dateFormSubmit {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.list-chart {
+    width: 100%;
+    display: flex;
+}
+
+.list-chart div {
+    width: 100%;
+    margin: 0 50px;
+    padding: 10px;
+    text-align: center;
+}
+
+@media (max-width: 1023px) {
+    #dateForm {
+        display: block;
+    }
+
+    .list-chart {
+        display: block;
+    }
+
+    .list-chart div {
+        margin: 0 0 20px 0;
+    }
+}
+
+#dateFormSubmit {
+    background-color: #de4343;
+    color: white;
+}
+
+#dateFormSubmit:hover {
+    background-color: #e15a5a;
+}
+
+canvas {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    max-height: 600px;
+    margin: 20px 0;
+}
+
+h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
