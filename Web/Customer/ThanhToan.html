@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="../../Asset/data.js"></script>
+    <script src="../../Asset/layout.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../Asset/IMG/banner/logo.png" type="image/x-icon">
+    <title>
+        Thanh toán - Nhà xuất bản Kim Đồng
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../Asset/fontawesome-free-5.12.1-web/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/TrangChu/TrangChu.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/DanhMuc/DanhMuc.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/ThanhToan/ThanhToan.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/GioHang/GioHang.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/grid.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/TrangChu/responsiveTrangChu.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/DanhMuc/responsiveDanhMuc.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="../../Asset/customer.css">
+</head>
+
+<body>
+    <script>KD.header()</script>
+
+
+        <section class="page-title"><div class="wrap">
+        <h2 id="title-top">THANH TOÁN</h2>
+        <div class="title-link">
+                        <a class="" href="./TrangChu.html">Trang chủ</a>
+                        <span id="title-link-mini">/ Thanh toán</span>
+                    </div>
+    </div></section>
+
+
+
+
+
+    <div id="main" class="grid wide">
+        <div class="row displayflex">
+            <div id="sanphamdamua" class="col c-12 m-12 l-6">
+                <div id="list-product">
+                    <!-- sản phẩm sẽ được hiển thị ở đây nha -->
+                </div>
+                <form id="giamgia">
+                    <input type="text" placeholder="Nhập mã giảm giá" id="magiamgia" required>
+                    <button type="submit">Áp dụng</button>
+                </form>
+                <div class="fail-apply">
+                    Mã giảm giá abc không tồn tại!
+                </div>
+                <div class="success-apply">
+                    Áp dụng mã giảm giá abc thành công!
+                </div>
+                <div class="tongtien">
+                    <p>Tạm tính <span class="product-tamtinh">0đ</span></p>
+                    <p>Phí ship <span>Miễn phí</span></p>
+                    <p>Chiết khấu mã giảm giá <span class=product-discount>0đ</span></p>
+                    <p class="tt">Tổng tiền <span class="product-tongtien">0đ</span></p>
+                </div>
+            </div>
+
+            <form id="main-form" class="col c-12 m-12 l-o-1 l-5">
+                <h1 class="flex-center">ĐỊA CHỈ GIAO HÀNG</h1>
+                <select id="city" class="textbox" style="cursor: pointer;" required>
+                    <option value="" selected disabled>Chọn tỉnh thành</option>
+                </select>
+                <select id="district" class="textbox" style="cursor: pointer;" required>
+                    <option value="" selected disabled>Chọn quận huyện</option>
+                </select>
+                <select id="ward" class="textbox" style="cursor: pointer;" required>
+                    <option value="" selected disabled>Chọn phường xã</option>
+                </select>
+                <input id="diachicuthe" class="textbox" type="text" placeholder="Địa chỉ cụ thể" required>
+                <div id="phuongthucthanhtoan">
+                    <label class="thanhtoan-option">
+                        <input type="radio" name="phuongthuc" value="Thanh toán khi nhận hàng" required>
+                        <span>Thanh toán khi nhận hàng</span>
+                    </label>
+                    <label class="thanhtoan-option">
+                        <input type="radio" name="phuongthuc" value="Chuyển khoản ngân hàng" required>
+                        <span>Chuyển khoản ngân hàng</span>
+                    </label>
+                </div>
+                <div id="qr-pay" style="display: none;">
+                    <p class="flex-center">Chuyển khoản tại đây</p>
+                    <div class="flex-center">
+                        <img class="img-qr-pay flex-center" src="../../Asset/IMG/qr-pay.jpg" alt="qr-pay">
+                    </div>
+                </div>
+                <button id="dathang" type="submit" style="height: 35px;"><b>Đặt hàng</b></button>
+            </form>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+            <script>
+                var citis = document.getElementById("city");
+                var districts = document.getElementById("district");
+                var wards = document.getElementById("ward");
+                var Parameter = {
+                    url: "https://raw.githubusercontent.com/kenzouno1/DiaGioiHanhChinhVN/master/data.json",
+                    method: "GET",
+                    responseType: "application/json",
+                };
+                var promise = axios(Parameter);
+                promise.then(function (result) {
+                    renderCity(result.data);
+                });
+
+                function renderCity(data) {
+                    for (const x of data) {
+                        var opt = document.createElement('option');
+                        opt.value = x.Name;
+                        opt.text = x.Name;
+                        opt.setAttribute('data-id', x.Id);
+                        citis.options.add(opt);
+                    }
+                    citis.onchange = function () {
+                        district.length = 1;
+                        ward.length = 1;
+                        if (this.options[this.selectedIndex].dataset.id != "") {
+                            const result = data.filter(n => n.Id === this.options[this.selectedIndex].dataset.id);
+
+                            for (const k of result[0].Districts) {
+                                var opt = document.createElement('option');
+                                opt.value = k.Name;
+                                opt.text = k.Name;
+                                opt.setAttribute('data-id', k.Id);
+                                district.options.add(opt);
+                            }
+                        }
+                    };
+                    district.onchange = function () {
+                        ward.length = 1;
+                        const dataCity = data.filter((n) => n.Id === citis.options[citis.selectedIndex].dataset.id);
+                        if (this.options[this.selectedIndex].dataset.id != "") {
+                            const dataWards = dataCity[0].Districts.filter(n => n.Id === this.options[this.selectedIndex].dataset.id)[0].Wards;
+
+                            for (const w of dataWards) {
+                                var opt = document.createElement('option');
+                                opt.value = w.Name;
+                                opt.text = w.Name;
+                                opt.setAttribute('data-id', w.Id);
+                                wards.options.add(opt);
+                            }
+                        }
+                    };
+                }
+            </script>
+        </div>
+    </div>
+
+
+
+
+    <script>KD.footer()</script>
+
+    <script>
+        //thoát trang thì xoá mã giảm giá đang lưu tạm nếu có
+        window.addEventListener('unload', function () {
+            const localMaGiamGia = localStorage.getItem('maGiamGia');
+            if (localMaGiamGia) {
+                localStorage.removeItem('maGiamGia');
+            }
+        });
+    </script>
+    <script src="../../Asset/DangNhap/CheckLogin.js"></script>
+    <script src="../../Asset/DanhMuc/GetTheLoai.js"></script>
+    <script src="../../Asset/DanhMuc/DanhMuc.js"></script>
+    <script src="../../Asset/TrangChu/TimKiemAPI.js"></script>
+    <script src="../../Asset/GioHang/CartCount.js"></script>
+    <script src="../../Asset/ThanhToan/ThanhToan.js"></script>
+    <script src="../../Asset/ThanhToan/MaGiamGia.js"></script>
+    <script src="../../Asset/ThanhToan/ThanhToanAPI.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="../../Asset/data.js"></script>
+    <script src="../../Asset/layout.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../Asset/IMG/banner/logo.png" type="image/x-icon">
+    <title>
+        Đăng nhập - Nhà xuất bản Kim Đồng
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../Asset/fontawesome-free-5.12.1-web/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/TrangChu/TrangChu.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/DanhMuc/DanhMuc.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/DangNhap/DangNhap.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/grid.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/TrangChu/responsiveTrangChu.css">
+    <link rel="stylesheet" type="text/css" href="../../Asset/DanhMuc/responsiveDanhMuc.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="../../Asset/customer.css">
+</head>
+
+<body>
+    <script>KD.header()</script>
+
+
+
+
+        <section class="page-title"><div class="wrap">
+        <h2 class="title-top">ĐĂNG NHẬP</h2>
+        <div class="title-link">
+                        <a class="" href="./TrangChu.html">Trang chủ</a>
+                        <span>/ Đăng nhập</span>
+                    </div>
+    </div></section>
+
+
+
+
+
+    <div class="grid wide">
+        <div id="main" class="row flex-center">
+            <form id="main-form">
+                <h1 class="flex-center">ĐĂNG NHẬP</h1>
+                <input id="taikhoan" class="textbox" type="text" placeholder="Tài khoản" required>
+                <div class="main-input">
+                    <input id="matkhau" class="textbox" type="password" placeholder="Mật khẩu" required>
+                    <span class="icon-input">
+                        <i class="fas fa-eye hidden" style="pointer-events:auto; cursor: pointer;"></i>
+                    </span>
+
+                    <span class="icon-input">
+                        <i class="fas fa-eye-slash" style="pointer-events:auto; cursor: pointer;"></i>
+                    </span>
+                </div>
+                <button id="dangnhap" type="submit"><b>Đăng nhập</b></button>
+
+                <br>
+                <p class="chucnang flex-center">
+                    <a class="a-red" href="./DangKy.html">Đăng ký</a>
+                </p>
+                <p class="chucnang flex-center">
+                    <a class="a-red" href="./QuenMatKhau.html">Quên mật khẩu?</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+
+
+    <script>KD.footer()</script>
+
+
+    <script src="../../Asset/DanhMuc/GetTheLoai.js"></script>
+    <script src="../../Asset/DangNhap/CheckLogin.js"></script>
+    <script src="../../Asset/DangNhap/DangNhap.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="../../Asset/data.js"></script>
+    <script src="../../Asset/layout.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../Asset/IMG/banner/logo.png" type="image/x-icon">
+    <title>Đơn hàng của tôi - Nhà xuất bản Kim Đồng</title>
+    <link rel="stylesheet" type="text/css" href="../../Asset/fontawesome-free-5.12.1-web/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../../Asset/customer.css">
+</head>
+
+<body>
+    <script>KD.header()</script>
+
+    <section class="page-title"><div class="wrap">
+        <h2>ĐƠN HÀNG CỦA TÔI</h2>
+        <div class="title-link"><a href="./TrangChu.html">Trang chủ</a> <span>/ Đơn hàng của tôi</span></div>
+    </div></section>
+
+    <div class="grid wide">
+        <div class="order-card">
+            <table id="bang"></table>
+        </div>
+    </div>
+
+    <script>KD.footer()</script>
+
+    <script src="../../Asset/DangNhap/CheckLogin.js"></script>
+    <script src="../../Asset/DanhMuc/GetTheLoai.js"></script>
+    <script src="../../Asset/TrangChu/TimKiemAPI.js"></script>
+    <script src="../../Asset/GioHang/CartCount.js"></script>
+    <script>
+        const toi = localStorage.getItem('userLogin');
+        if (!toi) location.replace('DangNhap.html');
+        const don = (JSON.parse(localStorage.getItem('db_DonHang')) || []).filter(d => d.maKhachHangDatHang === toi);
+        const bang = document.getElementById('bang');
+        if (!don.length) {
+            bang.innerHTML = '<tr><td class="order-empty">Bạn chưa có đơn hàng nào. <a class="a-red" href="TrangChu.html">Mua sắm ngay</a></td></tr>';
+        } else {
+            bang.innerHTML = '<tr><th>Mã đơn</th><th>Sản phẩm</th><th>Trạng thái</th></tr>';
+            don.forEach(d => {
+                const dong = bang.insertRow();
+                dong.insertCell().textContent = d.maDonHang;
+                dong.insertCell().textContent = (d.listjson_chitiet || []).map(c => `${c.tenTruyen || c.maTruyen} x ${c.soLuong}`).join(', ');
+                dong.insertCell().innerHTML = `<span class="badge"></span>`;
+                dong.cells[2].firstChild.textContent = d.trangThai ?? 'Chờ xử lý';
+            });
+        }
+    </script>
+</body>
+
+</html>
