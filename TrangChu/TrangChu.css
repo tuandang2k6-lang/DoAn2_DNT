@@ -1,0 +1,6 @@
+.list-item{display:flex;flex-wrap:wrap;gap:12px}
+.the-truyen{width:180px;background:#fff;padding:8px;border-radius:6px;text-align:center;text-decoration:none;color:#222;box-shadow:0 1px 4px #0002}
+.the-truyen img{width:100%;height:220px;object-fit:contain}
+.the-truyen b{color:#c62828}
+.list-product{max-width:1200px;margin:auto}
+.img-title{max-width:100%}
