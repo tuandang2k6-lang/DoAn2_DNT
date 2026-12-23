@@ -23,23 +23,9 @@ function updateTamTinh() {
 }
 
 function SetFile(fileName, container) {
-    const url = `https://localhost:44366/api-nguoidung/ControllersTruyen/get-poster/${fileName}`;
-
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Lỗi khi tải hình ảnh');
-            }
-            return response.blob();
-        })
-        .then(blob => {
-            const fileUrl = URL.createObjectURL(blob);
-            container.setAttribute("src", fileUrl);
-        })
-        .catch(error => {
-            console.log('Đã xảy ra lỗi khi tải hình ảnh:', error);
-            container.setAttribute("src", "../../Asset/IMG/default-image.jpg");
-        });
+    // Dùng chung nguồn ảnh với trang chủ
+    container.setAttribute("src", anhTruyen(fileName));
+    container.onerror = () => { container.onerror = null; container.src = "../../Asset/IMG/default-image.jpg"; };
 }
 
 //hiển thị sản phẩm trong giỏ hàng
@@ -82,7 +68,7 @@ function displayCart() {
             </tr>`;
 
         tableBody.insertAdjacentHTML('beforeend', row);
-        SetFile(`${GioHang[item].AnhTruyen}`, document.getElementById(`anhTruyen-${GioHang[item].MaTruyen}`));
+        SetFile(tenAnhSP(GioHang[item].MaTruyen, GioHang[item].AnhTruyen), document.getElementById(`anhTruyen-${GioHang[item].MaTruyen}`));
     }
 
     // Sự kiện xóa sản phẩm

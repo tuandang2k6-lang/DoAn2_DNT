@@ -39,30 +39,16 @@ function displayThanhToan() {
             </div>`;
 
         listProduct.insertAdjacentHTML('beforeend', product);
-        SetFile(`${GioHang[item].AnhTruyen}`, document.getElementById(`anhTruyen-${GioHang[item].MaTruyen}`));
+        SetFile(tenAnhSP(GioHang[item].MaTruyen, GioHang[item].AnhTruyen), document.getElementById(`anhTruyen-${GioHang[item].MaTruyen}`));
     }
     document.querySelector('.product-tamtinh').innerHTML = `${tongtien.toLocaleString('vi-VN')}đ`;
     document.querySelector('.product-tongtien').innerHTML = `${tongtien.toLocaleString('vi-VN')}đ`;
 }
 
-function SetFile(fileName, listProduct) {
-    const url = `https://localhost:44366/api-nguoidung/ControllersTruyen/get-poster/${fileName}`;
-
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Lỗi khi tải hình ảnh');
-            }
-            return response.blob();
-        })
-        .then(blob => {
-            const fileUrl = URL.createObjectURL(blob);
-            listProduct.setAttribute("src", fileUrl);
-        })
-        .catch(error => {
-            console.log('Đã xảy ra lỗi khi tải hình ảnh:', error);
-            listProduct.setAttribute("src", "../../Asset/IMG/default-image.jpg");
-        });
+function SetFile(fileName, container) {
+    // Dùng chung nguồn ảnh với trang chủ
+    container.setAttribute("src", anhTruyen(fileName));
+    container.onerror = () => { container.onerror = null; container.src = "../../Asset/IMG/default-image.jpg"; };
 }
 
 
