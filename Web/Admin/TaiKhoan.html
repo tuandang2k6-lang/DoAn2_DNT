@@ -17,6 +17,7 @@
     <link rel="stylesheet" type="text/css" href="../../Asset/grid.css">
     <link rel="stylesheet" type="text/css" href="../../Asset/TrangChu/responsiveTrangChu.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../../Asset/Admin/MobileNav.css">
 </head>
 
 <body>
@@ -172,6 +173,11 @@
                                                     Quản lý thống kê
                                                 </li>
                                             </a>
+                                        <a href="#" class="dangxuat a-white mobile-logout">
+                                                <li class="nav_mobile-item">
+                                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                                </li>
+                                            </a>
                                         </ul>
                                     </div>
                                 </div>
@@ -196,6 +202,9 @@
                     oninput="getTaiKhoanByName()">
             </div>
 
+            <div class="col c-12 m-12 l-12 them-tk">
+                <button type="button" id="btnThemTK"><i class="fas fa-user-plus"></i> Thêm tài khoản nhân viên</button>
+            </div>
             <!-- Bảng thể loại -->
             <table id="BangTaiKhoan" class="col c-12 m-12 l-12">
                 <thead>
@@ -214,6 +223,20 @@
     </div>
 
 
+    <dialog id="dialogThemTK" class="dialog-tk">
+        <form id="formThemTK">
+            <h2>Thêm tài khoản nhân viên</h2>
+            <label>Họ tên<input id="tkTen" type="text" required placeholder="Nhập họ tên nhân viên..."></label>
+            <label>Tài khoản<input id="tkTaiKhoan" type="text" required autocomplete="off" placeholder="Tên đăng nhập..."></label>
+            <label>Mật khẩu<input id="tkMatKhau" type="password" required autocomplete="new-password" placeholder="Tối thiểu 6 ký tự..."></label>
+            <label>Email<input id="tkEmail" type="email" placeholder="Email (không bắt buộc)"></label>
+            <p class="tk-quyen">Quyền: <b>Nhân viên</b></p>
+            <div class="tk-btns">
+                <button type="submit" class="tk-luu">Tạo tài khoản</button>
+                <button type="button" id="btnHuyTK" class="tk-huy">Hủy</button>
+            </div>
+        </form>
+    </dialog>
     <div id="footer">
         <div class="grid wide displayflex">
             <div class="row displayblock-mobile footer-menu" style="width: 100%;">
