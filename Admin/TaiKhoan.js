@@ -1,4 +1,4 @@
-const adminLogin = sessionStorage.getItem("adminLogin");
+const adminLogin = getCookie("adminUsername");
 let danhSachTaiKhoan = [];
 
 function getDataFromAPI() {
@@ -102,3 +102,48 @@ function getTaiKhoanByName() {
 }
 
 getDataFromAPI()
+
+// ===== Thêm tài khoản nhân viên =====
+const hopThem = document.getElementById('dialogThemTK');
+document.getElementById('btnThemTK').addEventListener('click', () => {
+    document.getElementById('formThemTK').reset();
+    hopThem.showModal();
+});
+document.getElementById('btnHuyTK').addEventListener('click', () => hopThem.close());
+
+document.getElementById('formThemTK').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const tenNguoiDung = document.getElementById('tkTen').value.trim();
+    const taiKhoan = document.getElementById('tkTaiKhoan').value.trim();
+    const matKhau = document.getElementById('tkMatKhau').value;
+    const email = document.getElementById('tkEmail').value.trim();
+
+    if (!/^[A-Za-z0-9_.]{4,}$/.test(taiKhoan)) {
+        alert('Tài khoản tối thiểu 4 ký tự, chỉ gồm chữ không dấu, số, dấu . hoặc _');
+        return;
+    }
+    if (matKhau.length < 6) {
+        alert('Mật khẩu tối thiểu 6 ký tự!');
+        return;
+    }
+    try {
+        const response = await fetch('https://localhost:44383/api/ControllersTaiKhoan/Create', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${getCookie("adminToken")}`
+            },
+            body: JSON.stringify({ taiKhoan, matKhau, tenNguoiDung, email, quyen: 'Nhân viên' })
+        });
+        if (response.ok) {
+            hopThem.close();
+            alert('Đã tạo tài khoản nhân viên! Nhân viên đăng nhập bằng tài khoản và mật khẩu vừa tạo.');
+            getDataFromAPI();
+        } else {
+            alert('Tạo tài khoản thất bại: tài khoản đã tồn tại hoặc không hợp lệ!');
+        }
+    } catch (error) {
+        console.log('Lỗi khi tạo tài khoản:', error);
+        alert('Có lỗi xảy ra, vui lòng thử lại!');
+    }
+});

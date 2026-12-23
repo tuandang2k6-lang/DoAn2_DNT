@@ -12,9 +12,13 @@ function checkLogin() {
         document.getElementById('QuyenUserLogin').innerHTML = adminRole;
 
         if (adminRole === 'Nhân viên') {
-            document.getElementById('nhanvien').style.display = 'none';
-            document.getElementById('taikhoan').style.display = 'none';
-            document.getElementById('thongke').style.display = 'none';
+            // Ẩn các mục chỉ dành cho Quản lý (trang nào thiếu phần tử thì bỏ qua)
+            ['nhanvien', 'taikhoan', 'thongke'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            document.querySelectorAll('a[href$="NhanVien.html"], a[href$="TaiKhoan.html"], a[href$="ThongKe.html"]')
+                .forEach(a => a.style.display = 'none');
         }
     }
     else {
@@ -22,15 +26,15 @@ function checkLogin() {
     }
 }
 
-document.querySelectorAll('.dangxuat').forEach(function (dx) {
-    dx.addEventListener("click", function () {
-        deleteCookie("adminToken");
-        deleteCookie("adminUsername");
-        deleteCookie("adminName");
-        deleteCookie("adminRole");
-        window.location.href = "../Customer/DangNhap.html";
-    });
+// Đăng xuất: bắt sự kiện trên toàn trang nên nút nào có class .dangxuat (PC hoặc mobile) cũng dùng được
+document.addEventListener('click', function (e) {
+    if (!e.target.closest('.dangxuat')) return;
+    e.preventDefault();
+    ["adminToken", "adminUsername", "adminName", "adminRole"].forEach(deleteCookie);
+    localStorage.removeItem("userLogin");
+    window.location.href = "../Customer/DangNhap.html";
 });
+
 function autoLogin() {
     const url = `https://localhost:44383/api/ControllersTaiKhoan/AutoAuth/${getCookie("adminToken")}`;
     fetch(url, {

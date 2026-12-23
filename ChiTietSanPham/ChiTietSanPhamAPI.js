@@ -1,21 +1,7 @@
 function SetFile(fileName, container) {
-    const url = `https://localhost:44366/api-nguoidung/ControllersTruyen/get-poster/${fileName}`;
-
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Lỗi khi tải hình ảnh');
-            }
-            return response.blob();
-        })
-        .then(blob => {
-            const fileUrl = URL.createObjectURL(blob);
-            container.setAttribute("src", fileUrl);
-        })
-        .catch(error => {
-            console.log('Đã xảy ra lỗi khi tải hình ảnh:', error);
-            container.setAttribute("src", "../../Asset/IMG/default-image.jpg");
-        });
+    // Dùng chung nguồn ảnh với trang chủ
+    container.setAttribute("src", anhTruyen(fileName));
+    container.onerror = () => { container.onerror = null; container.src = "../../Asset/IMG/default-image.jpg"; };
 }
 
 function getTruyenByID() {
@@ -32,25 +18,36 @@ function getTruyenByID() {
     })
         .then(response => response.json())
         .then(truyen => {
-            document.title = truyen[0].tenTruyen;
-            document.querySelector('.theloai').innerHTML = truyen[0].tenTheLoai;
-            document.querySelector('.theloai').href = `DanhMucSP.html?maTheLoai=${truyen[0].maTheLoai}`;
-            document.querySelector('.namelink').innerHTML = truyen[0].tenTruyen;
-            document.querySelector('.main-product-name').innerHTML = truyen[0].tenTruyen;
-            document.querySelector('.main-product-giaban').innerHTML = truyen[0].giaBan.toLocaleString('vi-VN') + 'đ';
-            document.querySelector('.main-product-giagoc').innerHTML = truyen[0].giaGoc.toLocaleString('vi-VN') + 'đ';
-            document.getElementById('tietkiem').innerHTML = `(Bạn đã tiết kiệm được ${(truyen[0].giaGoc - truyen[0].giaBan).toLocaleString('vi-VN')}đ)`;
-            document.getElementById('isbn').innerHTML = truyen[0].isbn;
-            document.getElementById('tacgia').innerHTML = truyen[0].tacGia;
-            document.getElementById('doituong').innerHTML = truyen[0].doiTuong;
-            document.getElementById('sotrang').innerHTML = truyen[0].soTrang;
-            document.getElementById('dinhdang').innerHTML = truyen[0].dinhDang;
-            document.getElementById('trongluong').innerHTML = truyen[0].trongLuong;
-            document.getElementById('theloai').innerHTML = truyen[0].tenTheLoai;
-            document.getElementById('theloai').href = `DanhMucSP.html?maTheLoai=${truyen[0].maTheLoai}`;
-            // Cập nhật hình ảnh
-            SetFile(`${truyen[0].anhTruyen}`, document.querySelector('.main-product-img'))
-            document.querySelector('.main-product-img').dataset.linkimg = truyen[0].anhTruyen;
+            const t = truyen[0];
+            const co = (v, macDinh = 'Đang cập nhật') => (v === undefined || v === null || v === '') ? macDinh : v;
+            const tien = v => Number(v).toLocaleString('vi-VN') + 'đ';
+            // Hình ảnh: đặt trước để các trường khác thiếu dữ liệu cũng không ảnh hưởng
+            const anh = document.querySelector('.main-product-img');
+            SetFile(t.anhTruyen, anh);
+            anh.dataset.linkimg = t.anhTruyen;
+
+            document.title = t.tenTruyen;
+            document.querySelector('.theloai').innerHTML = t.tenTheLoai;
+            document.querySelector('.theloai').href = `DanhMucSP.html?maTheLoai=${t.maTheLoai}`;
+            document.querySelector('.namelink').innerHTML = t.tenTruyen;
+            document.querySelector('.main-product-name').innerHTML = t.tenTruyen;
+            document.querySelector('.main-product-giaban').innerHTML = tien(t.giaBan);
+            // Chỉ hiện giá gốc / tiết kiệm khi thật sự có giá gốc cao hơn giá bán
+            if (Number(t.giaGoc) > Number(t.giaBan)) {
+                document.querySelector('.main-product-giagoc').innerHTML = tien(t.giaGoc);
+                document.getElementById('tietkiem').innerHTML = `(Bạn đã tiết kiệm được ${tien(t.giaGoc - t.giaBan)})`;
+            } else {
+                document.querySelector('.main-product-giagoc').style.display = 'none';
+                document.getElementById('tietkiem').style.display = 'none';
+            }
+            document.getElementById('isbn').innerHTML = co(t.isbn);
+            document.getElementById('tacgia').innerHTML = co(t.tacGia);
+            document.getElementById('doituong').innerHTML = co(t.doiTuong);
+            document.getElementById('sotrang').innerHTML = co(t.soTrang);
+            document.getElementById('dinhdang').innerHTML = co(t.dinhDang);
+            document.getElementById('trongluong').innerHTML = co(t.trongLuong);
+            document.getElementById('theloai').innerHTML = t.tenTheLoai;
+            document.getElementById('theloai').href = `DanhMucSP.html?maTheLoai=${t.maTheLoai}`;
         })
         .catch(error => {
             console.log('Lỗi khi tìm kiếm truyện:', error);

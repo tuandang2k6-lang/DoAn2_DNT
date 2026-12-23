@@ -14,3 +14,18 @@
 #BangTaiKhoan td {
     text-align: center;
 }
+.them-tk{margin:10px 0 14px;display:flex;justify-content:flex-end}
+.them-tk button{height:42px;padding:0 20px;border:0;border-radius:8px;background:#D51C24;color:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.them-tk button:hover{background:#a8141b}
+.dialog-tk{border:0;border-radius:14px;padding:0;width:min(420px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.dialog-tk::backdrop{background:rgba(0,0,0,.5)}
+.dialog-tk form{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.dialog-tk h2{margin:0 0 4px;color:#D51C24;font-size:22px;text-align:center}
+.dialog-tk label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.dialog-tk input{height:42px;padding:0 14px;border:1px solid #d6d6d2;border-radius:8px;font:inherit;font-weight:400}
+.dialog-tk input:focus{outline:0;border-color:#D51C24}
+.tk-quyen{margin:0;font-size:14px}
+.tk-btns{display:flex;gap:10px;margin-top:4px}
+.tk-btns button{flex:1;height:44px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer}
+.tk-luu{border:0;background:#D51C24;color:#fff}.tk-luu:hover{background:#a8141b}
+.tk-huy{border:1px solid #d6d6d2;background:#fff}

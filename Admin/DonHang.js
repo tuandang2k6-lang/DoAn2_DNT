@@ -57,8 +57,12 @@ function hienDialog(index) {
     // Điền thông tin nhân viên vào form 
     const donHang = danhSachDonHang[currentIndex];
 
-    if (donHang.tenNhanVien) {
-        document.getElementById('nhanvien').value = donHang.maNhanVienXuLyDonHang;
+    const chonNV = document.getElementById('nhanvien');
+    chonNV.value = donHang.maNhanVienXuLyDonHang || '';
+    // Đơn chưa có người xử lý: nhân viên đang đăng nhập tự nhận xử lý đơn này
+    if (!chonNV.value) {
+        const toi = danhSachNhanVien.find(nv => nv.taiKhoan === getCookie("adminUsername"));
+        if (toi) chonNV.value = toi.maNhanVien;
     }
     document.getElementById('trangthai').value = donHang.trangThai;
 }
@@ -125,7 +129,7 @@ document.getElementById('main-form').addEventListener('submit', function (event)
 
     const donHang = {
         maDonHang: maDonHang,
-        maNhanVienXuLyDonHang: nhanVien,
+        maNhanVienXuLyDonHang: nhanVien || danhSachDonHang[currentIndex].maNhanVienXuLyDonHang || null,
         trangThai: trangThai
     };
 
